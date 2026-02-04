@@ -27,7 +27,7 @@ class Scrabble:
                             if(el!=""):
                                 chars = el.split(" ")
                                 for char in chars:
-                                    if(char!=" "):
+                                    if(char != "blank"  ):
                                         self.freq_char[char]=int(freq_val[j])
                                         bag_list.extend([char]*int(freq_val[j]))
                                         self.points_char[char]=int(currPoints)
@@ -46,10 +46,39 @@ class Scrabble:
             return ret_val 
 
     def getBestWord(self,chars:dict):
-            
         print(chars)
+        valid_words=self.loadDictionary()
+        best_word = ""
+        longest_word = ""
+        word_list=[]
+        best_score=0
 
+        for word in valid_words:
+            if self.isvalidWord(word,list(tiles)):
+                word_list.append(word)
+                score = sum(self.points_char[ch.upper()] for ch in word)
+                if score > best_score:
+                    best_score = score
+                    best_word = word
+                if len(word)>len(longest_word):
+                    longest_word=word
+        return [best_word,longest_word,word_list]            
+        
+    def isvalidWord(self,word,chars):
+        charList = list(tiles)
+        for ch in word.upper():
+            if ch in charList:
+                charList.remove(ch)
+            else:
+                return False
+        return True        
+
+
+    def loadDictionary(self):
+        with open("twl06.txt") as f:
+            return [line.strip() for line in f]
 og = Scrabble()
 tiles= og.pickTiles()
-og.getBestWord(tiles)
+result= og.getBestWord(tiles)
+print(result)
    
