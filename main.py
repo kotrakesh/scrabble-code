@@ -11,24 +11,24 @@ def pick_tiles(tiles:int=7):
         freqVal={}
         i = 0
         for row in sreader:
-            j=0   
+            j = 0   
             for el in row:
-                if(i==0):
-                    if(j>0):
+                if(i == 0):
+                    if(j > 0):
                         freqVal[j]=el 
-                else:   
-                    if(j>0):
-                        chars= el.split(" ")
-                        for char in chars:
-                            if(char!="blank" and char!=" "):
-                                freqChar[char]=freqVal[j]
-                                pointsChar[char]=i-1
-                                allChars.append(char)
-                j+=1
-  
-            i+=1
-
-
+                else:
+                    if(j == 0):
+                        currPoints=el  
+                    if(j > 0):
+                        if(el!=""):
+                            chars = el.split(" ")
+                            for char in chars:
+                                if(char!=" "):
+                                    freqChar[char]=int(freqVal[j])
+                                    pointsChar[char]=int(currPoints)
+                                    allChars.append(char)
+                j += 1
+            i += 1
         print(freqVal)
         print(freqChar)   
         print(pointsChar)
@@ -36,15 +36,6 @@ def pick_tiles(tiles:int=7):
         retVal= choice(allChars,tiles,freqChar)
         print(retVal) 
 
-
-def get_random_tiles(freqChar,num:int=7):
-       # rturn 
-
-
-
-    #match based o ENglish dict vlaid arrangement
-    #priortize total points
-    pass
 def get_valid_words(chars:list):
     
     pass
