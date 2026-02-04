@@ -1,46 +1,55 @@
 import csv
 import random
 #from numpy.random import choice
-def pick_tiles(tiles:int=7):
-    #pick 7based freq
-    with open("tiles.csv",newline='') as csvfile:
-        sreader=csv.reader(csvfile,delimiter=',',quotechar=None)
-        freqChar={} #"c":4
-        pointsChar={} #"c":
-        allChars=[]
-        freqVal={}
-        bagList=[]
-        i = 0
-        for row in sreader:
-            j = 0   
-            for el in row:
-                if(i == 0):
-                    if(j > 0):
-                        freqVal[j]=el 
-                else:
-                    if(j == 0):
-                        currPoints=el  
-                    if(j > 0):
-                        if(el!=""):
-                            chars = el.split(" ")
-                            for char in chars:
-                                if(char!=" "):
-                                    freqChar[char]=int(freqVal[j])
-                                    bagList.extend([char]*int(freqVal[j]))
-                                    pointsChar[char]=int(currPoints)
-                                    allChars.append(char)
-                j += 1
-            i += 1
-        print(freqVal)
-        print(freqChar)   
-        print(pointsChar)
-        #get_random_tiles(freqChar)
-        #retVal= choice(allChars,tiles,freqChar)# doest work takes it as pobabiylity insted of occurances
-        retVal = random.sample(bagList,tiles)
-        print(retVal) 
+class Scrabble:
+    def __init__(self):
+        self.points_char = {}
+        self.freq_char = {}
+     
+    def pickTiles(self,tiles:int=7):
+        #pick 7based freq
+        with open("tiles.csv",newline='') as csvfile:
+            sreader=csv.reader(csvfile,delimiter=',',quotechar=None)
+            all_chars=[]
+            freq_val={}
+            bag_list=[]
+            i = 0
+            for row in sreader:
+                j = 0   
+                for el in row:
+                    if(i == 0):
+                        if(j > 0):
+                            freq_val[j]=el 
+                    else:
+                        if(j == 0):
+                            currPoints=el  
+                        if(j > 0):
+                            if(el!=""):
+                                chars = el.split(" ")
+                                for char in chars:
+                                    if(char!=" "):
+                                        self.freq_char[char]=int(freq_val[j])
+                                        bag_list.extend([char]*int(freq_val[j]))
+                                        self.points_char[char]=int(currPoints)
+                                        all_chars.append(char)
+                    j += 1
+                i += 1
+            #print(freqVal)
+            #print(freqChar)   
+            #print(pointsChar)
+            #get_random_tiles(freqChar)
+            #retVal= choice(allChars,tiles,freqChar)# doest work takes it as pobabiylity insted of occurances
+            random_chars = random.sample(bag_list,tiles)
+            ret_val = {}# random tiles with points val
+            for char in random_chars:
+                ret_val[char]=self.points_char[char]    
+            return ret_val 
 
-def get_valid_words(chars:list):
-    
-    pass
+    def getBestWord(self,chars:dict):
+            
+        print(chars)
 
-pick_tiles()
+og = Scrabble()
+tiles= og.pickTiles()
+og.getBestWord(tiles)
+   
